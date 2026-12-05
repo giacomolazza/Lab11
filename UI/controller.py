@@ -33,11 +33,14 @@ class Controller:
         self._view.lista_visualizzazione.controls.append(ft.Text("Di seguito il dettaglio sui nodi:"))
 
         nodes = self._model.get_nodes()
+
         if nodes is not None:
+            i = 0
             for n in nodes:
+                i += 1
                 # n è un oggetto Stazione
                 grado = self._model.get_num_neighbors(n)
-                self._view.lista_visualizzazione.controls.append(ft.Text(f"{n} -- {grado} vicini."))
+                self._view.lista_visualizzazione.controls.append(ft.Text(f"[{i}] {n} -- {grado} vicini."))
 
         # abilita dropdown e bottone raggiungibili (se erano disabilitati)
         self._view.dd_stazione.disabled = False
@@ -55,7 +58,7 @@ class Controller:
             self._view.show_alert("Seleziona prima una stazione dal menu a tendina.")
             return
 
-        raggiungibili = self._model.get_reachable(self._current_stazione)
+        raggiungibili = self._model.get_reachable_bfs_tree(self._current_stazione)
         self._view.lista_visualizzazione.controls.clear()
         self._view.lista_visualizzazione.controls.append(
             ft.Text(f"Da '{self._current_stazione.nome}' è possibile raggiungere in treno {len(raggiungibili)} stazioni:"))
